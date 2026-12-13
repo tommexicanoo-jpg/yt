@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "skinchanger",
+  "version": "${version}",
+  "name": "Skin Changer (client)",
+  "description": "Pulsa O, escribe un usuario y ponte su skin. Solo lo ves tú.",
+  "authors": ["Tú"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.skinchanger.SkinChangerClient"]
+  },
+  "mixins": ["skinchanger.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
