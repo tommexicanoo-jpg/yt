@@ -20,8 +20,9 @@ public class SkinScreen extends Screen {
 		int cx = this.width / 2;
 		int cy = this.height / 2;
 
-		this.addRenderableWidget(new StringWidget(cx - 100, cy - 52, 200, 12,
-				Component.literal("Skin de qué usuario quieres usar:"), this.font).alignCenter());
+		Component title = Component.literal("Skin de qué usuario quieres usar:");
+		int tw = this.font.width(title);
+		this.addRenderableWidget(new StringWidget(cx - tw / 2, cy - 52, tw, 12, title, this.font));
 
 		this.nameBox = new EditBox(this.font, cx - 100, cy - 32, 200, 20, Component.literal("Usuario"));
 		this.nameBox.setMaxLength(16);
@@ -40,7 +41,7 @@ public class SkinScreen extends Screen {
 		this.addRenderableWidget(Button.builder(Component.literal("Cerrar"), b -> this.onClose())
 				.bounds(cx - 100, cy + 26, 200, 20).build());
 
-		this.status = new StringWidget(cx - 150, cy + 56, 300, 12, Component.empty(), this.font).alignCenter();
+		this.status = new StringWidget(cx - 100, cy + 56, 200, 12, Component.empty(), this.font);
 		this.addRenderableWidget(this.status);
 	}
 

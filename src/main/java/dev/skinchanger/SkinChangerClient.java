@@ -8,7 +8,6 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public class SkinChangerClient implements ClientModInitializer {
 	public static final String MOD_ID = "skinchanger";
@@ -21,12 +20,12 @@ public class SkinChangerClient implements ClientModInitializer {
 				Identifier.fromNamespaceAndPath(MOD_ID, "main"));
 
 		openKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-				"key.skinchanger.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_O, category));
+				"key.skinchanger.open", InputConstants.KEY_O, category));
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (openKey.consumeClick()) {
-				if (client.screen == null && client.player != null) {
-					client.setScreen(new SkinScreen());
+				if (client.gui.screen() == null && client.player != null) {
+					client.gui.setScreen(new SkinScreen());
 				}
 			}
 		});
